@@ -1,0 +1,105 @@
+trading:
+  LIVE: false                           # Whether to run in live trading mode
+  SYMBOL: "MARA"                        # Ticker symbol to trade
+  QUANTITY: 6000                         # Number of shares per trade (or "max"/"max+" for dynamic sizing)
+  TIMEFRAME: "15min"                    # Timeframe for market data analysis (format: "1min", "2min", "5min", "1hour", "2hour", "1day")
+  CHECK_INTERVAL: 1                     # Time (in seconds) between each trading loop iteration
+  EXTENDED_HOURS_TRADING: true           # Allow trading during extended hours
+
+
+
+  # ------------------------------------------------------------------------------
+  # Indicator Selection & Configuration
+  # ------------------------------------------------------------------------------
+  INDICATOR_TYPE: "TSI"                 # Select the indicator type: "MACD", "TSI", or "RSI" (StochRSI)
+
+  # MACD Configuration (if INDICATOR_TYPE is "MACD")
+  FAST_LENGTH: 1                        # Fast moving average period for MACD
+  SLOW_LENGTH: 400                        # Slow moving average period for MACD
+  MACD_LENGTH: 8                        # Signal line smoothing period for MACD
+  MACD_AVERAGE_TYPE: "exponential"              # Moving average method for MACD: "exponential", "weighted", "wilders", or "simple"
+  MACD_DIAGNOSTIC_LOGGING: "on"        # Controls enhanced diagnostic logging for MACD signals ("on"/"off")
+
+
+  # TSI Configuration (if INDICATOR_TYPE is "TSI")
+  TSI_LONG: 80                           # Second-level smoothing period for TSI
+  TSI_SHORT: 6                          # First-level smoothing period for TSI
+  TSI_SIGNAL: 3                         # Signal line smoothing period for TSI
+  TSI_MA_METHOD: "weighted"             # Moving average method for TSI: "exponential", "weighted", or "wilders"
+
+  # RSI (StochRSI) Settings (only used if INDICATOR_TYPE is "RSI")
+  # Parameter names and order based on ThinkOrSwim interface
+  RSI_LENGTH: 50                       # Number of bars used for the standard RSI calculation (TOS: rsi length)
+  OVER_BOUGHT: 90                      # Overbought threshold on a 0–100 scale (TOS: over bought)
+  OVER_SOLD: 10                        # Oversold threshold on a 0–100 scale (TOS: over sold)
+  RSI_AVERAGE_TYPE: "weighted"          # Moving average method for RSI: "simple", "exponential", "weighted", "wilders", or "hull" (TOS: rsi average type)
+  RSI_PRICE: "close"                   # Price data to use for RSI: "close", "open", "high", "low", etc. (TOS: rsi price)
+  K_PERIOD: 50                          # Lookback period for computing rolling min/max of RSI (TOS: k period)
+  D_PERIOD: 2                          # Period for smoothing the K line to produce the D line (TOS: d period)
+  SLOWING_PERIOD: 3                   # Period for smoothing raw K values (TOS: slowing period)
+  STOCHRSI_AVERAGE_TYPE: "weighted"               # Moving average method for smoothing: "simple", "exponential", "weighted", "wilders", or "hull" (TOS: average type)
+  STOCHRSI_DIAGNOSTIC_LOGGING: "on"    # Controls enhanced diagnostic logging for StochRSI signals ("on"/"off"). Replaces TOS's "show breakout signals"
+  MACD_DIAGNOSTIC_LOGGING: "on"        # Controls enhanced diagnostic logging for MACD signals ("on"/"off")
+  STOCHRSI_TRADE_STYLE: "crossover"     # Determines the trade trigger style for StochRSI.
+                                        # "conventional" (default): Trades are triggered only when a crossover occurs
+                                        #   AND the current %K is in an extreme zone (below oversold for bullish, above overbought for bearish).
+                                        # "crossover": Trades are triggered immediately upon any crossover, regardless of extreme levels.
+
+  # ------------------------------------------------------------------------------
+  # Trailing Stop Loss Configuration (Cents‑Based)
+  # ------------------------------------------------------------------------------
+  TRAILING_STOP_ENABLED: false           # Enable trailing stop loss
+  TRAILING_STOP_CENTS: 22                 # Fixed stop loss offset in cents (e.g., 22 means exit if price moves 22 cents against position)
+
+
+  # ------------------------------------------------------------------------------
+  # Pegged‑Limit Monitor Configuration
+  # ------------------------------------------------------------------------------
+  USE_PEGGED_ORDERS: true               # Use pegged limit orders for order execution
+  PEGGED_ORDER_OFFSET: 0.02            # Offset (in dollars) for pegged orders
+  PEGGED_ORDER_MONITOR_ENABLED: true    # Monitor pegged orders for price drift
+  PEGGED_ORDER_MONITOR_INTERVAL_SEC: 0.1 # Frequency (in seconds) to check pegged‑limit orders
+  PEGGED_ORDER_TIMEOUT_SEC: 20          # Maximum wait time (in seconds) for pegged order fill
+  PEGGED_ORDER_CANCEL_THRESHOLD: 0.01   # Cancellation threshold
+  PEGGED_ORDER_MAX_ATTEMPTS: 10         # Maximum number of resubmission attempts
+
+  # ------------------------------------------------------------------------------
+  # Scaling‑In Configuration
+  # ------------------------------------------------------------------------------
+  SCALING_ENABLED: false                 # Master flag to enable or disable scaling‑in orders
+  SCALING_TRIGGER_TYPE: "sequential"    # Determines when to trigger scaling: "sequential" (immediately after previous order fills), "time" (fixed intervals), "bar" (on bar close), or "price" (on price move)
+  SCALING_SIZE_METHOD: "Fixed"          # Determines scaling order size: "Fixed" uses a fixed share amount, "Percentage" scales by a percentage of maximum allowed position
+  SCALING_INTERVAL_SECONDS: 60          # For time‑based scaling: interval (in seconds) at which to check for scaling conditions (increased from 15)
+  SCALING_BAR_COUNT: 1                  # For bar‑based scaling: number of consecutive bars in favorable trend required to trigger scaling
+  SCALING_TRIGGER_CENTS: 0.10           # For price‑based scaling: price move in dollars (e.g., 0.10 means $0.10 move) needed to trigger scaling relative to the last scaling entry
+  SCALING_AMOUNT: 250                   # If using Fixed scaling, the fixed number of shares to add at each scaling event
+  SCALING_PERCENTAGE: 10.00             # If using Percentage scaling, the percentage of the overall allowed position to add at each scaling event
+
+  # Advanced Scaling Options
+  SCALING_MAX_BACKOFF_SECONDS: 300      # Maximum backoff time (in seconds) after consecutive rejections (default: 5 minutes)
+  SCALING_MAX_FLAG_TIMEOUT: 120         # Maximum time (in seconds) that flags can remain active before auto-reset (default: 2 minutes)
+  SCALING_MIN_ORDER_SIZE: 1             # Minimum scaling order size to ensure non-zero orders from rounding
+  SCALING_RETRY_INTERVAL: 10            # Interval (in seconds) between scaling retries after rejection (more moderate than exponential backoff)
+
+  # ------------------------------------------------------------------------------
+  # Order Polling Configuration
+  # ------------------------------------------------------------------------------
+  ORDER_POLL_INTERVAL_SEC: 0.5          # Polling interval (in seconds) for market orders
+  DEBUG_MODE: true                      # Enable debug mode (verbose logging)
+
+  # ------------------------------------------------------------------------------
+  # State Synchronization Configuration
+  # ------------------------------------------------------------------------------
+  REST_SYNC_INTERVAL: 30                # Interval (in seconds) between state synchronization with API
+  PARTIAL_FILL_GRACE_PERIOD: 3          # Grace period (in seconds) for partial fills
+  DISCREPANCY_TOLERANCE: 1.00           # Tolerance (in dollars) for position discrepancies
+  EXIT_ATTEMPT_DELAY: 2                 # Delay (in seconds) between exit attempts
+
+# ------------------------------------------------------------------------------
+# Aggregation Configuration
+# ------------------------------------------------------------------------------
+aggregation:
+  closed: "right"      # Determines which end of the aggregation interval is considered closed.
+                      # Options: "right" (default, closes at the right end) or "left" (closes at the left end).
+  label: "right"       # Determines which timestamp is used as the label for the aggregated bar.
+                      # Options: "right" (default, label is the end of the period) or "left" (label is the start of the period).
